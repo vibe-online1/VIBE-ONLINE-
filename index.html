@@ -2,330 +2,503 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17121f">
-<title>VIBE ONLINE — магазин</title>
+<title>VIBE ONLINE</title>
+
 <style>
-:root{--bg:#100e15;--card:#1d1925;--card2:#282130;--text:#fff;--muted:#aaa0b5;--line:#382c42;--pink:#ed69ad;--purple:#9857ed;--grad:linear-gradient(110deg,#ed69ad,#9857ed)}
-body.light{--bg:#f7f3fa;--card:#fff;--card2:#f0eaf5;--text:#21172a;--muted:#756b7d;--line:#e6ddeb}
+:root{
+ --bg:#100e15;--card:#1d1925;--card2:#282130;
+ --text:#fff;--muted:#aaa0b5;--line:#382c42;
+ --pink:#ed69ad;--purple:#9857ed;
+ --grad:linear-gradient(110deg,#ed69ad,#9857ed);
+}
+body.light{
+ --bg:#f7f3fa;--card:#fff;--card2:#f0eaf5;
+ --text:#21172a;--muted:#756b7d;--line:#e6ddeb;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:94px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding-bottom:30px;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
-.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:950;letter-spacing:1.5px}
-.logo-mark{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:white;font-weight:950}
-.brand span,.hero h1 span{background:var(--grad);color:transparent;background-clip:text}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:3px}
-.theme,.secondary{background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:12px}
+header{
+ position:sticky;top:0;z-index:5;background:var(--bg);
+ border-bottom:1px solid var(--line);padding:13px 16px;
+}
+.top{
+ max-width:1050px;margin:auto;display:flex;
+ align-items:center;justify-content:space-between;
+}
+.brand{font-size:23px;font-weight:950;letter-spacing:1.5px}
+.brand span{
+ background:var(--grad);color:transparent;background-clip:text;
+}
+.brand small{
+ display:block;color:var(--muted);font-size:9px;
+ letter-spacing:3px;margin-top:3px;
+}
+.theme,.secondary{
+ background:var(--card);color:var(--text);
+ border:1px solid var(--line);padding:10px 13px;border-radius:12px;
+}
 main{max-width:1050px;margin:auto;padding:17px}
-.hero{padding:30px 22px;border-radius:24px;background:linear-gradient(125deg,#321c43,#17121f);border:1px solid #704080;margin:10px 0 25px}
+.hero{
+ padding:30px 22px;border-radius:24px;
+ background:radial-gradient(circle at 85% 20%,#9c50d955,transparent 35%),
+ linear-gradient(125deg,#321c43,#17121f 75%);
+ border:1px solid #704080;margin:10px 0 25px;
+}
 .hero small{color:#f1a9d2;letter-spacing:3px}
 .hero h1{font-size:clamp(38px,8vw,56px);line-height:1;margin:17px 0 10px}
+.hero h1 span{
+ background:var(--grad);color:transparent;background-clip:text;
+}
 .hero p{color:#dfd0e5;line-height:1.55}
-.primary{background:var(--grad);color:white;border:0;border-radius:12px;padding:12px 17px;font-weight:800}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 13px}
+.primary{
+ background:var(--grad);color:white;border:0;
+ border-radius:12px;padding:13px 17px;font-weight:800;
+}
+.sectionhead{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:22px 0 13px;
+}
 .sectionhead h2{margin:0;font-size:22px}
 .muted{color:var(--muted);font-size:13px}
 .tools{display:flex;gap:9px;margin:14px 0 18px}
-.tools input,.tools select,.field{width:100%;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.tools input,.tools select,.field{
+ width:100%;min-width:0;padding:12px;
+ border-radius:12px;border:1px solid var(--line);
+ background:var(--card);color:var(--text);outline:none;
+}
+.tools input{flex:1}
 .tools select{max-width:150px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
-.visual{height:118px;display:grid;place-items:center;font-size:49px;background:linear-gradient(135deg,#ed69ad22,#9857ed40)}
+.product{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:17px;overflow:hidden;display:flex;flex-direction:column;
+}
+.visual{
+ height:125px;display:grid;place-items:center;
+ font-size:50px;background:linear-gradient(135deg,#ed69ad22,#9857ed40);
+}
 .info{padding:12px;display:flex;flex-direction:column;flex:1}
-.info h3{font-size:15px;min-height:36px;margin:0 0 5px}
-.info p{font-size:12px;color:var(--muted);min-height:30px}
+.info h3{font-size:15px;line-height:1.3;min-height:36px;margin:0 0 5px}
+.info p{font-size:12px;color:var(--muted);min-height:30px;margin:3px 0}
 .price{font-size:20px;font-weight:900;margin:9px 0}
 .info .field{margin:5px 0 9px;padding:9px;font-size:12px}
 .info button{width:100%;margin-top:auto}
-.page{display:none}
-.page.active{display:block}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
-.field{display:block;margin:7px 0 13px}
-.label{font-size:12px;color:var(--muted)}
-.cartline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:8px;padding:4px 10px}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
-.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
-.nav{max-width:550px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.nav button{background:transparent;color:var(--muted);border:0;border-radius:12px;padding:7px 3px;font-size:11px;font-weight:700}
-.nav button.active{background:var(--card2);color:var(--pink)}
-.nav b{display:block;font-size:20px;margin-bottom:3px}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.copybox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
-.success{color:#36bd82;font-size:13px}
+.empty{
+ padding:25px;text-align:center;color:var(--muted);
+ border:1px dashed var(--line);border-radius:15px;
+}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.visual{height:150px}.hero{padding:40px}}
+
+/* Вікно замовлення */
+.modal-overlay{
+ position:fixed;inset:0;z-index:100;
+ background:rgba(0,0,0,.82);
+ display:none;align-items:center;justify-content:center;
+ padding:12px;overflow-y:auto;
+}
+.modal-overlay.show{display:flex}
+.modal-card{
+ position:relative;width:100%;max-width:540px;
+ max-height:94vh;overflow-y:auto;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:22px;padding:21px;
+ box-shadow:0 20px 70px #0009;
+}
+.modal-close{
+ position:absolute;right:13px;top:12px;
+ width:35px;height:35px;border-radius:50%;
+ border:1px solid var(--line);background:var(--card2);
+ color:var(--text);font-size:22px;
+}
+.modal-card h2{font-size:24px;margin:5px 42px 8px 0}
+.modal-card .field{display:block;margin:7px 0 13px}
+.label{font-size:12px;color:var(--muted);display:block}
+.instruction{
+ background:linear-gradient(120deg,#ed69ad18,#9857ed22);
+ border:1px solid #9857ed55;
+ border-radius:15px;padding:15px;margin:17px 0;
+}
+.instruction h3{margin:0 0 10px;font-size:16px}
+.instruction p{
+ font-size:13px;line-height:1.6;color:var(--muted);margin:7px 0;
+}
+.product-summary{
+ background:var(--bg);border:1px solid var(--line);
+ border-radius:14px;padding:15px;margin:15px 0;
+}
+.product-summary h3{margin:0 0 10px}
+.product-summary p{margin:7px 0;font-size:14px}
+.quantity-control{
+ display:flex;align-items:center;gap:12px;margin:8px 0 16px;
+}
+.quantity-control input{
+ width:100px;padding:11px;border-radius:10px;
+ border:1px solid var(--line);background:var(--bg);
+ color:var(--text);
+}
+.total-price{font-weight:900;color:#ed69ad}
+.order-message{
+ background:var(--bg);border:1px solid var(--line);
+ border-radius:14px;padding:15px;margin:15px 0;
+}
+.order-message h3{margin:0 0 10px}
+#orderText{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:13px;line-height:1.75;color:var(--text);
+}
+.copy-button{width:100%;margin-top:12px}
+.instagram-area{
+ border-top:1px solid var(--line);
+ margin-top:20px;padding-top:18px;text-align:center;
+}
+.instagram-area p{
+ color:var(--muted);font-size:13px;line-height:1.5;
+}
+.instagram-link{
+ display:block;text-decoration:none;text-align:center;
+ background:var(--grad);color:white;
+ padding:15px;border-radius:13px;font-weight:900;
+ margin-top:12px;
+}
+.status{font-size:13px;color:#36bd82;text-align:center}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .visual{height:155px}
+ .hero{padding:40px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="top">
-<div class="brand">
-<div class="logo-mark">VB</div>
-<div>VIBE <span>ONLINE</span><small>YOUR STYLE · YOUR VIBE</small></div>
-</div>
-<button class="theme" onclick="toggleTheme()">🌙 / ☀️</button>
-</div>
+ <div class="top">
+  <div class="brand">
+   VIBE <span>ONLINE</span>
+   <small>YOUR STYLE · YOUR VIBE</small>
+  </div>
+  <button class="theme" onclick="toggleTheme()">🌙 / ☀️</button>
+ </div>
 </header>
 
 <main>
-<section id="shop" class="page active">
-<div class="hero">
-<small>WELCOME TO VIBE ONLINE</small>
-<h1>YOUR <span>VIBE.</span></h1>
-<p>Твій стиль. Твій вибір. Твій магазин. Обирай товари та оформлюй доставку Новою поштою.</p>
-<button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Переглянути товари →</button>
-</div>
-<div class="sectionhead">
-<h2 id="catalog">Каталог товарів</h2>
-<span class="muted" id="count"></span>
-</div>
-<div class="tools">
-<input id="search" placeholder="🔎 Знайти товар..." oninput="renderProducts()">
-<select id="category" onchange="renderProducts()">
-<option value="all">Усі товари</option>
-<option value="audio">Навушники</option>
-<option value="tech">Техніка</option>
-<option value="style">Аксесуари</option>
-<option value="phone">Для телефона</option>
-<option value="fashion">Взуття</option>
-</select>
-</div>
-<div class="grid" id="products"></div>
-</section>
+ <section>
+  <div class="hero">
+   <small>WELCOME TO VIBE ONLINE</small>
+   <h1>YOUR <span>VIBE.</span></h1>
+   <p>Твій стиль. Твій вибір. Твій магазин.</p>
+   <button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+    Переглянути товари →
+   </button>
+  </div>
 
-<section id="cart" class="page">
-<div class="sectionhead"><h2>🛒 Кошик</h2><span class="muted" id="cartCount"></span></div>
-<div id="cartItems"></div>
-<div class="panel">
-<div style="display:flex;justify-content:space-between"><b>Разом за товари</b><b id="total">0 грн</b></div>
-<button class="primary" style="width:100%;margin-top:15px" onclick="showPage('checkout')">Перейти до оформлення</button>
-<p class="note">Вартість доставки Новою поштою оплачується окремо за тарифами перевізника.</p>
-</div>
-</section>
+  <div class="sectionhead">
+   <h2 id="catalog">Каталог товарів</h2>
+   <span class="muted" id="count"></span>
+  </div>
 
-<section id="checkout" class="page">
-<div class="sectionhead"><h2>Дані для доставки</h2></div>
-<div class="panel">
-<p class="muted">Заповни дані так, як при замовленні на OLX або Prom.</p>
-<label class="label">Ім’я та прізвище *</label>
-<input id="fullName" class="field" autocomplete="name" placeholder="Наприклад, Іван Петренко">
-<label class="label">Номер телефону *</label>
-<input id="phone" class="field" autocomplete="tel" type="tel" placeholder="+380...">
-<label class="label">Місто *</label>
-<input id="city" class="field" placeholder="Місто отримання">
-<label class="label">Відділення або поштомат Нової пошти *</label>
-<input id="branch" class="field" placeholder="№ відділення або адреса поштомата">
-<button class="primary" style="width:100%" onclick="prepareOrder()">Сформувати замовлення</button>
-<p class="note">Перевір дані перед копіюванням. Не додавай номер банківської картки чи паролі.</p>
-</div>
-<div id="prepared" hidden>
-<div class="panel">
-<h3>Текст твого замовлення</h3>
-<div class="copybox" id="orderText"></div>
-<button class="primary" style="width:100%;margin-top:12px" onclick="copyOrder()">📋 Скопіювати текст</button>
-<p id="copyStatus" class="success"></p>
-<a id="instagramLink" class="primary" href="https://ig.me/m/vibe_online1" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Перейти в Instagram →</a>
-<p class="note">В Instagram відкрий особисті повідомлення, встав скопійований текст і надішли його магазину VIBE ONLINE. Замовлення вважається надісланим після повідомлення в Instagram.</p>
-</div>
-</div>
-</section>
+  <div class="tools">
+   <input id="search" placeholder="🔎 Знайти товар..." oninput="renderProducts()">
+   <select id="category" onchange="renderProducts()">
+    <option value="all">Усі товари</option>
+    <option value="audio">Навушники</option>
+    <option value="tech">Техніка</option>
+    <option value="style">Аксесуари</option>
+    <option value="phone">Для телефона</option>
+    <option value="fashion">Взуття</option>
+   </select>
+  </div>
 
-<section id="orders" class="page">
-<div class="sectionhead"><h2>Мої замовлення</h2></div>
-<div class="panel">
-<p class="muted">Тут зберігається історія замовлень, оформлених на цьому пристрої.</p>
-<div id="orderHistory"></div>
-</div>
-</section>
-
-<section id="profile" class="page">
-<div class="sectionhead"><h2>Профіль</h2></div>
-<div class="panel">
-<div style="font-size:38px">👤</div>
-<h3>VIBE ONLINE</h3>
-<p class="muted">Твій профіль покупця. Дані можна заповнити під час оформлення замовлення.</p>
-<button class="secondary" onclick="toggleTheme()">Змінити тему оформлення 🌗</button>
-</div>
-<div class="panel">
-<h3>Потрібна допомога?</h3>
-<p class="muted">Напиши нам в Instagram щодо товару або доставки.</p>
-<a class="primary" href="https://ig.me/m/vibe_online1" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Instagram VIBE ONLINE</a>
-</div>
-</section>
+  <div class="grid" id="products"></div>
+ </section>
 </main>
 
 <footer>© 2026 VIBE ONLINE · YOUR STYLE, YOUR VIBE</footer>
 
-<div class="bottom">
-<nav class="nav">
-<button class="active" data-page="shop" onclick="showPage('shop')"><b>▦</b>Товари</button>
-<button data-page="orders" onclick="showPage('orders')"><b>▤</b>Мої замовлення</button>
-<button data-page="profile" onclick="showPage('profile')"><b>◉</b>Профіль</button>
-</nav>
+<!-- ВІКНО ОФОРМЛЕННЯ -->
+<div class="modal-overlay" id="checkoutModal" onclick="overlayClick(event)">
+ <div class="modal-card">
+  <button class="modal-close" onclick="closeModal()">×</button>
+
+  <h2>Оформлення замовлення</h2>
+  <p class="muted">VIBE ONLINE · ЗАМОВЛЕННЯ ЧЕРЕЗ INSTAGRAM</p>
+
+  <div class="instruction">
+   <h3>📦 Як правильно оформити замовлення?</h3>
+   <p><b>1.</b> Перевір обраний товар, розмір та ціну.</p>
+   <p><b>2.</b> Вкажи потрібну кількість товару.</p>
+   <p><b>3.</b> Заповни дані для доставки.</p>
+   <p><b>4.</b> Натисни «Сформувати повідомлення».</p>
+   <p><b>5.</b> Скопіюй готовий текст замовлення.</p>
+   <p><b>6.</b> Перейди в Instagram Direct та встав повідомлення.</p>
+   <p><b>7.</b> Дочекайся відповіді та підтвердження замовлення.</p>
+  </div>
+
+  <div class="product-summary" id="selectedProduct"></div>
+
+  <h3>🔢 Кількість товару</h3>
+  <div class="quantity-control">
+   <input id="quantity" type="number" min="1" value="1" oninput="updateSummary()">
+   <span class="muted">шт.</span>
+  </div>
+
+  <h3>👤 Дані для доставки</h3>
+
+  <label class="label">Ім’я та прізвище</label>
+  <input id="fullName" class="field" placeholder="Іван Петренко">
+
+  <label class="label">Номер телефону</label>
+  <input id="phone" class="field" type="tel" placeholder="+380...">
+
+  <label class="label">Місто</label>
+  <input id="city" class="field" placeholder="Наприклад, Київ">
+
+  <label class="label">Відділення або поштомат Нової пошти</label>
+  <input id="branch" class="field" placeholder="Наприклад, Відділення №5">
+
+  <button class="primary" style="width:100%" onclick="generateMessage()">
+   Сформувати повідомлення
+  </button>
+
+  <div id="messageArea" hidden>
+   <div class="order-message">
+    <h3>💬 Твоє готове повідомлення</h3>
+    <div id="orderText"></div>
+   </div>
+
+   <button class="primary copy-button" onclick="copyMessage()">
+    📋 СКОПІЮВАТИ ПОВІДОМЛЕННЯ
+   </button>
+   <p id="copyStatus" class="status"></p>
+  </div>
+
+  <div class="instagram-area">
+   <h3>📸 Наступний крок</h3>
+   <p>
+    Після копіювання повідомлення натисни кнопку нижче.
+    Відкриється Instagram Direct магазину VIBE ONLINE.
+    Встав туди скопійований текст і відправ його.
+   </p>
+   <a class="instagram-link" href="https://ig.me/m/vibe_online1"
+    target="_blank" rel="noopener">
+    ПЕРЕЙТИ В INSTAGRAM DIRECT →
+   </a>
+   <p class="muted">@vibe_online1</p>
+  </div>
+ </div>
 </div>
 
 <script>
-const INSTAGRAM_USERNAME='vibe_online1';
-
 const products=[
-{id:1,name:'Навушники білі',price:350,stock:20,cat:'audio',emoji:'🎧',desc:'Білі навушники',options:[]},
-{id:2,name:'Кросівки Nike білі',price:850,stock:null,cat:'fashion',emoji:'👟',desc:'Оберіть розмір',options:['38','39','40','41','42'],optionLabel:'Розмір'},
-{id:3,name:'Ігровий джойстик',price:350,stock:10,cat:'tech',emoji:'🎮',desc:'Для комфортної гри',options:[]},
-{id:4,name:'Чорний годинник / ланцюжок',price:400,stock:10,cat:'style',emoji:'⌚',desc:'Оберіть аксесуар',options:['Чорний годинник','Ланцюжок на руку','Ланцюжок на шию'],optionLabel:'Варіант'},
-{id:5,name:'Захисне скло',price:120,stock:40,cat:'phone',emoji:'📱',desc:'Для iPhone Pro / Pro Max',options:['14 Pro','14 Pro Max','15 Pro','15 Pro Max','16 Pro','16 Pro Max','17 Pro','17 Pro Max'],optionLabel:'Модель iPhone',perOption:5},
-{id:6,name:'Чохол для iPhone',price:250,stock:40,cat:'phone',emoji:'📲',desc:'Для iPhone Pro / Pro Max',options:['14 Pro','14 Pro Max','15 Pro','15 Pro Max','16 Pro','16 Pro Max','17 Pro','17 Pro Max'],optionLabel:'Модель iPhone',perOption:5},
-{id:7,name:'Парфуми',price:300,stock:10,cat:'style',emoji:'🧴',desc:'Аромат на кожен день',options:[]},
-{id:8,name:'Барсетка',price:350,stock:10,cat:'style',emoji:'👜',desc:'Компактна сумка',options:[]},
-{id:9,name:'Ігрові навушники',price:450,stock:10,cat:'audio',emoji:'🎧',desc:'Для ігор та спілкування',options:[]},
-{id:10,name:'Великі навушники',price:550,stock:10,cat:'audio',emoji:'🎧',desc:'Повнорозмірні навушники',options:[]}
+ {id:1,name:'Навушники білі',price:350,stock:20,cat:'audio',emoji:'🎧',desc:'Білі навушники',options:[]},
+ {id:2,name:'Кросівки Nike білі',price:850,stock:null,cat:'fashion',emoji:'👟',desc:'Оберіть розмір',options:['38','39','40','41','42'],optionLabel:'Розмір'},
+ {id:3,name:'Ігровий джойстик',price:350,stock:10,cat:'tech',emoji:'🎮',desc:'Для комфортної гри',options:[]},
+ {id:4,name:'Чорний годинник / ланцюжок',price:400,stock:10,cat:'style',emoji:'⌚',desc:'Оберіть аксесуар',options:['Чорний годинник','Ланцюжок на руку','Ланцюжок на шию'],optionLabel:'Варіант'},
+ {id:5,name:'Захисне скло',price:120,stock:40,cat:'phone',emoji:'📱',desc:'Для iPhone Pro / Pro Max',options:['14 Pro','14 Pro Max','15 Pro','15 Pro Max','16 Pro','16 Pro Max','17 Pro','17 Pro Max'],optionLabel:'Модель iPhone'},
+ {id:6,name:'Чохол для iPhone',price:250,stock:40,cat:'phone',emoji:'📲',desc:'Для iPhone Pro / Pro Max',options:['14 Pro','14 Pro Max','15 Pro','15 Pro Max','16 Pro','16 Pro Max','17 Pro','17 Pro Max'],optionLabel:'Модель iPhone'},
+ {id:7,name:'Парфуми',price:300,stock:10,cat:'style',emoji:'🧴',desc:'Аромат на кожен день',options:[]},
+ {id:8,name:'Барсетка',price:350,stock:10,cat:'style',emoji:'👜',desc:'Компактна сумка',options:[]},
+ {id:9,name:'Ігрові навушники',price:450,stock:10,cat:'audio',emoji:'🎧',desc:'Для ігор та спілкування',options:[]},
+ {id:10,name:'Великі навушники',price:550,stock:10,cat:'audio',emoji:'🎧',desc:'Повнорозмірні навушники',options:[]}
 ];
 
-let cart=JSON.parse(localStorage.getItem('vibe_cart_v2')||'[]');
-let history=JSON.parse(localStorage.getItem('vibe_history_v2')||'[]');
-let currentOrderText='';
-
-function save(){
-localStorage.setItem('vibe_cart_v2',JSON.stringify(cart));
-localStorage.setItem('vibe_history_v2',JSON.stringify(history));
-}
+let selected=null;
+let currentMessage='';
 
 function renderProducts(){
-let q=document.getElementById('search').value.toLowerCase();
-let cat=document.getElementById('category').value;
-let list=products.filter(p=>(cat==='all'||p.cat===cat)&&p.name.toLowerCase().includes(q));
-document.getElementById('count').textContent=list.length+' товарів';
+ const q=document.getElementById('search').value.toLowerCase();
+ const cat=document.getElementById('category').value;
 
-document.getElementById('products').innerHTML=list.map(p=>`
-<article class="product">
-<div class="visual">${p.emoji}</div>
-<div class="info">
-<h3>${p.name}</h3>
-<p>${p.desc}${p.perOption?' · по 5 шт. кожної моделі':p.stock!==null?' · '+p.stock+' шт.':''}</p>
-<div class="price">${p.price} грн</div>
-${p.options.length?`<select class="field" id="opt-${p.id}"><option value="">${p.optionLabel}</option>${p.options.map(x=>`<option>${x}</option>`).join('')}</select>`:''}
-<button class="primary" onclick="addToCart(${p.id})">＋ Додати в кошик</button>
-</div>
-</article>`).join('')||'<div class="empty">Товарів не знайдено</div>';
+ const list=products.filter(p=>
+  (cat==='all'||p.cat===cat)&&p.name.toLowerCase().includes(q)
+ );
+
+ document.getElementById('count').textContent=list.length+' товарів';
+
+ document.getElementById('products').innerHTML=list.map(p=>`
+  <article class="product">
+   <div class="visual">${p.emoji}</div>
+   <div class="info">
+    <h3>${p.name}</h3>
+    <p>${p.desc}${p.stock!==null?' · '+p.stock+' шт.':''}</p>
+    <div class="price">${p.price} грн</div>
+    ${p.options.length?`
+     <select class="field" id="opt-${p.id}">
+      <option value="">${p.optionLabel}</option>
+      ${p.options.map(x=>`<option value="${x}">${x}</option>`).join('')}
+     </select>`:''}
+    <button class="primary" onclick="openOrder(${p.id})">
+     ЗАМОВИТИ →
+    </button>
+   </div>
+  </article>
+ `).join('')||'<div class="empty">Товарів не знайдено</div>';
 }
 
-function addToCart(id){
-let p=products.find(x=>x.id===id);
-let option=p.options.length?document.getElementById('opt-'+id).value:'';
-if(p.options.length&&!option){alert('Будь ласка, обери '+p.optionLabel.toLowerCase()+'.');return}
-let item=cart.find(x=>x.id===id&&x.option===option);
-if(item)item.qty++;
-else cart.push({id,option,qty:1});
-save();renderCart();alert('Товар додано до кошика!');
+function openOrder(id){
+ const p=products.find(x=>x.id===id);
+ let option='';
+
+ if(p.options.length){
+  option=document.getElementById('opt-'+id).value;
+  if(!option){
+   alert('Спочатку обери '+p.optionLabel.toLowerCase()+'.');
+   return;
+  }
+ }
+
+ selected={...p,option};
+ currentMessage='';
+
+ const quantityInput=document.getElementById('quantity');
+ quantityInput.value=1;
+ quantityInput.min=1;
+
+ if(p.stock!==null){
+  quantityInput.max=p.stock;
+ }else{
+  quantityInput.removeAttribute('max');
+ }
+
+ updateSummary();
+
+ document.getElementById('messageArea').hidden=true;
+ document.getElementById('copyStatus').textContent='';
+ document.getElementById('checkoutModal').classList.add('show');
+ document.body.style.overflow='hidden';
 }
 
-function renderCart(){
-let el=document.getElementById('cartItems'),sum=0;
-document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0)+' позицій';
-el.innerHTML=cart.length?cart.map((x,i)=>{
-let p=products.find(y=>y.id===x.id);sum+=p.price*x.qty;
-return `<div class="cartline"><div><b>${p.name}</b><div class="muted">${x.option||''} · ${p.price} грн</div></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">＋</button></div></div>`;
-}).join(''):'<div class="empty">Кошик поки порожній. Обери товари в каталозі.</div>';
-document.getElementById('total').textContent=sum+' грн';
+function getQuantity(){
+ const input=document.getElementById('quantity');
+ let quantity=parseInt(input.value,10);
+
+ if(!Number.isFinite(quantity)||quantity<1)quantity=1;
+
+ if(selected && selected.stock!==null){
+  quantity=Math.min(quantity,selected.stock);
+ }
+
+ input.value=quantity;
+ return quantity;
 }
 
-function changeQty(i,d){
-cart[i].qty+=d;
-if(cart[i].qty<=0)cart.splice(i,1);
-save();renderCart();
+function updateSummary(){
+ if(!selected)return;
+
+ const quantity=getQuantity();
+ const total=selected.price*quantity;
+
+ let optionLine=selected.optionLabel
+  ? `<p>${selected.optionLabel}: <b>${selected.option}</b></p>`
+  :'';
+
+ document.getElementById('selectedProduct').innerHTML=`
+  <h3>🛍️ Обране замовлення</h3>
+  <p><b>${selected.emoji} ${selected.name}</b></p>
+  ${optionLine}
+  <p>Кількість: <b>${quantity} шт.</b></p>
+  <p>Ціна за одиницю: <b>${selected.price} грн</b></p>
+  <p class="total-price">Загальна сума: ${total} грн</p>
+ `;
 }
 
-function showPage(id){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
-if(id==='cart')renderCart();
-if(id==='orders')renderHistory();
-window.scrollTo({top:0,behavior:'smooth'});
+function closeModal(){
+ document.getElementById('checkoutModal').classList.remove('show');
+ document.body.style.overflow='';
 }
 
-function prepareOrder(){
-if(!cart.length){alert('Спочатку додай товари до кошика.');showPage('shop');return}
-let name=document.getElementById('fullName').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let city=document.getElementById('city').value.trim();
-let branch=document.getElementById('branch').value.trim();
-if(!name||!phone||!city||!branch){alert('Заповни всі поля доставки.');return}
-
-let lines=cart.map(x=>{
-let p=products.find(y=>y.id===x.id);
-return `• ${p.name}${x.option?' ('+x.option+')':''} — ${x.qty} шт. × ${p.price} грн = ${x.qty*p.price} грн`;
-});
-let total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);
-let orderId='VIBE-'+Date.now().toString().slice(-7);
-
-currentOrderText=`ЗАМОВЛЕННЯ ${orderId} — VIBE ONLINE
-
-Товари:
-${lines.join('\n')}
-
-Разом за товари: ${total} грн
-Доставка: Нова пошта, за тарифами перевізника
-
-ДАНІ ОТРИМУВАЧА:
-Ім’я та прізвище: ${name}
-Телефон: ${phone}
-Місто: ${city}
-Відділення / поштомат Нової пошти: ${branch}
-
-Прошу підтвердити замовлення. Дякую!`;
-
-document.getElementById('orderText').textContent=currentOrderText;
-document.getElementById('prepared').hidden=false;
-document.getElementById('copyStatus').textContent='';
-history.unshift({id:orderId,text:currentOrderText,date:new Date().toLocaleString('uk-UA')});
-save();
-document.getElementById('instagramLink').href='https://ig.me/m/'+INSTAGRAM_USERNAME;
-document.getElementById('prepared').scrollIntoView({behavior:'smooth'});
+function overlayClick(e){
+ if(e.target.id==='checkoutModal')closeModal();
 }
 
-async function copyOrder(){
-try{
-await navigator.clipboard.writeText(currentOrderText);
-document.getElementById('copyStatus').textContent='✓ Текст скопійовано! Тепер відкрий Instagram і встав його в повідомлення.';
-}catch(e){
-let t=document.createElement('textarea');
-t.value=currentOrderText;
-document.body.appendChild(t);t.select();
-let ok=document.execCommand('copy');t.remove();
-document.getElementById('copyStatus').textContent=ok?'✓ Текст скопійовано!':'Не вдалося скопіювати автоматично. Виділи текст і скопіюй вручну.';
-}
+function generateMessage(){
+ if(!selected)return;
+
+ const name=document.getElementById('fullName').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const city=document.getElementById('city').value.trim();
+ const branch=document.getElementById('branch').value.trim();
+
+ if(!name||!phone||!city||!branch){
+  alert('Будь ласка, заповни всі поля.');
+  return;
+ }
+
+ const quantity=getQuantity();
+
+ if(selected.stock!==null && quantity>selected.stock){
+  alert('Перевищено доступну кількість товару.');
+  return;
+ }
+
+ const total=selected.price*quantity;
+
+ const optionLine=selected.optionLabel
+  ? `📏 ${selected.optionLabel}: ${selected.option}\n`
+  :'';
+
+ currentMessage=
+`🛍️ НОВЕ ЗАМОВЛЕННЯ — VIBE ONLINE
+
+📦 Товар: ${selected.name}
+${optionLine}🔢 Кількість: ${quantity} шт.
+💰 Ціна за одиницю: ${selected.price} грн
+💵 Загальна сума: ${total} грн
+
+👤 Отримувач: ${name}
+📞 Телефон: ${phone}
+🏙️ Місто: ${city}
+📮 Нова пошта: ${branch}
+
+Дякую за замовлення! ❤️`;
+
+ document.getElementById('orderText').textContent=currentMessage;
+ document.getElementById('messageArea').hidden=false;
+ document.getElementById('copyStatus').textContent='';
+ document.getElementById('messageArea').scrollIntoView({
+  behavior:'smooth',block:'nearest'
+ });
 }
 
-function renderHistory(){
-document.getElementById('orderHistory').innerHTML=history.length?history.map(o=>`
-<div class="cartline">
-<div><b>${o.id}</b><div class="muted">${o.date}</div></div>
-<button class="secondary" onclick="showSavedOrder('${o.id}')">Переглянути</button>
-</div>`).join(''):'<div class="empty">Історія замовлень поки порожня.</div>';
-}
+async function copyMessage(){
+ if(!currentMessage)return;
 
-function showSavedOrder(id){
-let o=history.find(x=>x.id===id);
-if(o){
-document.getElementById('orderText').textContent=o.text;
-currentOrderText=o.text;
-document.getElementById('prepared').hidden=false;
-showPage('checkout');
-}
+ try{
+  await navigator.clipboard.writeText(currentMessage);
+  document.getElementById('copyStatus').textContent=
+   '✓ Повідомлення скопійовано! Тепер відкрий Instagram нижче.';
+ }catch(e){
+  const area=document.createElement('textarea');
+  area.value=currentMessage;
+  document.body.appendChild(area);
+  area.select();
+  const ok=document.execCommand('copy');
+  area.remove();
+
+  document.getElementById('copyStatus').textContent=
+   ok?'✓ Повідомлення скопійовано!':'Не вдалося скопіювати. Скопіюй текст вручну.';
+ }
 }
 
 function toggleTheme(){
-document.body.classList.toggle('light');
-localStorage.setItem('vibe_theme',document.body.classList.contains('light')?'light':'dark');
+ document.body.classList.toggle('light');
+ localStorage.setItem('vibe_theme',
+  document.body.classList.contains('light')?'light':'dark');
 }
 
-if(localStorage.getItem('vibe_theme')==='light')document.body.classList.add('light');
-renderProducts();renderCart();renderHistory();
+if(localStorage.getItem('vibe_theme')==='light'){
+ document.body.classList.add('light');
+}
+
+renderProducts();
 </script>
+
 </body>
 </html>
