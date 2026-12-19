@@ -3,22 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08070d">
+<meta name="theme-color" content="#21152c">
 <title>VIBE ONLINE</title>
 <style>
 :root{--pink:#f472b6;--purple:#a855f7;--ink:#21152c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fdf2ff,#f3e8ff,#ede9fe);color:var(--ink)}
-.hero{height:82svh;min-height:500px;max-height:850px;position:relative;overflow:hidden;background:#08070d;isolation:isolate;display:flex;align-items:center;justify-content:center;transform-origin:center top;will-change:opacity,transform,filter}
-#sphereCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 12%,rgba(8,7,13,.12) 58%,#08070d 100%)}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;z-index:1;pointer-events:none;background:linear-gradient(transparent,#08070d)}
-.hero-glow{position:absolute;z-index:0;width:80vw;height:80vw;max-width:720px;max-height:720px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.17),rgba(244,114,182,.08) 42%,transparent 70%);filter:blur(28px);animation:brandGlow 5s ease-in-out infinite alternate}
-@keyframes brandGlow{from{opacity:.55;scale:.88}to{opacity:1;scale:1.08}}
-.brand-copy{position:absolute;z-index:2;left:16px;right:16px;top:68%;transform:translateY(-50%);text-align:center;pointer-events:none;opacity:0;filter:blur(10px);animation:taglineReveal 1.5s cubic-bezier(.2,.7,.2,1) 3.2s forwards}
-.brand-copy p{margin:0;color:rgba(255,239,250,.88);font-size:clamp(13px,3.3vw,17px);font-weight:500;letter-spacing:clamp(3px,1vw,6px);text-transform:uppercase;text-shadow:0 0 18px rgba(244,114,182,.55)}
-@keyframes taglineReveal{to{opacity:1;filter:blur(0);transform:translateY(-50%)}}
 .container{max-width:1000px;margin:auto;padding:18px}
 .search{width:100%;padding:14px;border:1px solid #e9d5ff;border-radius:14px;font-size:16px;margin-bottom:12px;background:white;color:var(--ink)}
 .filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px;scrollbar-width:none}
@@ -28,6 +19,7 @@ body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fd
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product{background:white;border:1px solid #f0d9ff;border-radius:18px;padding:14px;box-shadow:0 5px 16px #7e22ce12;min-width:0}
 .product h3{font-size:15px;line-height:1.35;margin:0 0 6px}
+.meta-note{font-size:12px;color:#6b5b7b;line-height:1.35;margin:4px 0 6px}
 .price{font-size:16px;font-weight:bold;color:#7e22ce;margin:4px 0}
 .stock{font-size:12px;color:#16a34a;margin:6px 0 8px}
 .product select,.product input{width:100%;padding:11px;border:1px solid #e9d5ff;border-radius:10px;margin-top:8px;background:white;color:var(--ink);font-size:14px}
@@ -55,17 +47,11 @@ body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fd
 .empty{text-align:center;color:#8b8292;padding:15px}
 footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
 @media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:390px){.hero{height:76svh;min-height:430px}.container{padding:14px}.product{padding:12px}}
+@media(max-width:390px){.container{padding:14px}.product{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<section class="hero" aria-label="Анімований логотип VIBE ONLINE">
-  <div class="hero-glow"></div>
-  <canvas id="sphereCanvas" aria-hidden="true"></canvas>
-  <div class="brand-copy"><p>Твій стиль. Твій вибір.</p></div>
-</section>
 
 <main class="container">
   <input id="search" class="search" placeholder="Пошук товару..." oninput="renderProducts()">
@@ -117,191 +103,13 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
 </div>
 
 <script>
-/* Логотип VIBE ONLINE збирається зі світлових частинок і ліній */
-(()=>{
- const canvas=document.getElementById('sphereCanvas'),ctx=canvas.getContext('2d');
- let w=0,h=0,dpr=1,particles=[],stars=[],startTime=0;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
- const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
-
- function resize(){
-  const r=canvas.getBoundingClientRect();
-  dpr=Math.min(window.devicePixelRatio||1,1.7);
-  w=r.width;
-  h=r.height;
-  canvas.width=Math.round(w*dpr);
-  canvas.height=Math.round(h*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  buildLogo();
- }
-
- function buildLogo(){
-  const off=document.createElement('canvas'),o=off.getContext('2d');
-  off.width=Math.max(1,Math.floor(w));
-  off.height=Math.max(1,Math.floor(h));
-  const mobile=w<520;
-  const mainSize=Math.min(w*(mobile?.205:.145),mobile?76:116);
-  const secondSize=mainSize*.58;
-
-  o.textAlign='center';
-  o.textBaseline='middle';
-  o.fillStyle='#fff';
-  o.font=`900 ${mainSize}px Arial, sans-serif`;
-  o.fillText('VIBE',w/2,h*.405);
-  o.font=`900 ${secondSize}px Arial, sans-serif`;
-  o.letterSpacing=mobile?'7px':'12px';
-  o.fillText('ONLINE',w/2,h*.535);
-
-  const data=o.getImageData(0,0,off.width,off.height).data;
-  const targets=[];
-  const step=mobile?3:4;
-
-  for(let y=0;y<off.height;y+=step){
-   for(let x=0;x<off.width;x+=step){
-    if(data[(y*off.width+x)*4+3]>100)targets.push({x,y});
-   }
-  }
-
-  particles=targets.map((p,i)=>({
-   tx:p.x,
-   ty:p.y,
-   sx:w*.5+(Math.random()-.5)*w*1.35,
-   sy:h*(.72+Math.random()*.55),
-   phase:Math.random()*Math.PI*2,
-   size:.65+Math.random()*1.25,
-   delay:Math.random()*.95,
-   i
-  }));
-
-  stars=Array.from({length:Math.max(55,Math.floor(w/5))},()=>({
-   x:Math.random()*w,
-   y:Math.random()*h,
-   r:.3+Math.random()*1.1,
-   a:.1+Math.random()*.35,
-   phase:Math.random()*6.28
-  }));
- }
-
- function draw(t){
-  if(!w||!h)return;
-  if(!startTime)startTime=t;
-
-  const elapsed=(t-startTime)/1000;
-  const progress=ease((elapsed-.15)/3.35);
-
-  ctx.clearRect(0,0,w,h);
-  const cx=w/2,cy=h*.47;
-  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.7);
-  bg.addColorStop(0,'rgba(100,48,145,.13)');
-  bg.addColorStop(.55,'rgba(35,19,49,.09)');
-  bg.addColorStop(1,'rgba(8,7,13,0)');
-  ctx.fillStyle=bg;
-  ctx.fillRect(0,0,w,h);
-
-  for(const s of stars){
-   const tw=.55+.45*Math.sin(t*.001+s.phase);
-   ctx.fillStyle=`rgba(235,220,255,${s.a*tw})`;
-   ctx.beginPath();
-   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-   ctx.fill();
-  }
-
-  const pos=[];
-  for(const p of particles){
-   const local=ease((elapsed-p.delay-.1)/2.8);
-   const drift=(1-local)*Math.sin(elapsed*1.7+p.phase)*18;
-   const x=p.sx+(p.tx-p.sx)*local+drift;
-   const y=p.sy+(p.ty-p.sy)*local+Math.cos(elapsed*1.5+p.phase)*(1-local)*13;
-   pos.push({x,y,local,p});
-  }
-
-  ctx.lineWidth=.55;
-  for(let i=0;i<pos.length;i++){
-   const a=pos[i];
-   if(a.local<.18)continue;
-
-   for(let j=i+1;j<Math.min(i+7,pos.length);j++){
-    const b=pos[j];
-    if(b.local<.18)continue;
-    const dx=a.x-b.x,dy=a.y-b.y,dist=Math.hypot(dx,dy);
-
-    if(dist<8.5){
-     const alpha=clamp((1-dist/8.5)*.24)*Math.min(a.local,b.local);
-     ctx.strokeStyle=`rgba(226,174,255,${alpha})`;
-     ctx.beginPath();
-     ctx.moveTo(a.x,a.y);
-     ctx.lineTo(b.x,b.y);
-     ctx.stroke();
-    }
-   }
-  }
-
-  for(const a of pos){
-   const fade=a.local;
-   const pulse=.78+.22*Math.sin(t*.002+a.p.phase);
-   const radius=a.p.size*(.35+.65*fade)*pulse;
-
-   ctx.fillStyle=`rgba(255,235,250,${.12+.83*fade})`;
-   ctx.beginPath();
-   ctx.arc(a.x,a.y,radius,0,Math.PI*2);
-   ctx.fill();
-
-   if(fade>.8&&a.p.i%13===0){
-    ctx.fillStyle=`rgba(244,114,182,${.08+.13*progress})`;
-    ctx.beginPath();
-    ctx.arc(a.x,a.y,radius*4.5,0,Math.PI*2);
-    ctx.fill();
-   }
-  }
-
-  const glowAlpha=.04+.13*progress;
-  const halo=ctx.createRadialGradient(cx,h*.47,2,cx,h*.47,Math.min(w*.55,330));
-  halo.addColorStop(0,`rgba(168,85,247,${glowAlpha})`);
-  halo.addColorStop(.5,`rgba(244,114,182,${glowAlpha*.48})`);
-  halo.addColorStop(1,'rgba(8,7,13,0)');
-  ctx.fillStyle=halo;
-  ctx.fillRect(0,0,w,h);
-
-  if(!reduced)requestAnimationFrame(draw);
- }
-
- resize();
- window.addEventListener('resize',resize,{passive:true});
-
- const hero=document.querySelector('.hero');
- let scrollTick=false;
-
- function fadeHeroOnScroll(){
-  const progress=clamp(window.scrollY/(hero.offsetHeight*.72));
-  hero.style.opacity=String(1-progress);
-  hero.style.transform=`scale(${1-progress*.045})`;
-  hero.style.filter=`blur(${progress*7}px)`;
-  scrollTick=false;
- }
-
- window.addEventListener('scroll',()=>{
-  if(!scrollTick){
-   requestAnimationFrame(fadeHeroOnScroll);
-   scrollTick=true;
-  }
- },{passive:true});
-
- fadeHeroOnScroll();
-
- if(reduced){
-  startTime=performance.now()-5000;
-  draw(performance.now());
- }else{
-  requestAnimationFrame(draw);
- }
-})();
-
 const INSTAGRAM_URL='https://ig.me/m/vibe_online1';
 
 const range29to38=Array.from({length:10},(_,i)=>String(29+i));
 const without=(arr,skip)=>arr.filter(x=>!skip.includes(x));
 const zipSizes=['S','M','L','XL'];
+const suitSizes=['M (48-50)','L (52-54)'];
+const suitNote='Чорний комплект: жилетка (плащівка «Канада» + 200 синтепон) + костюм (тринитка на флісі).';
 
 const productsData=[
  {
@@ -351,10 +159,21 @@ const productsData=[
   price:2090,
   category:'Одяг',
   sizes:zipSizes
+ },
+ {
+  name:'Чорний костюм трійка Nike (жилетка + костюм)',
+  price:null,
+  note:suitNote,
+  category:'Одяг',
+  sizes:suitSizes
  }
 ];
 
 let cart=[],currentCategory='Усі',latestOrder='';
+
+function formatPrice(price){
+ return typeof price==='number'?`${price} грн`:'Ціну уточнюйте';
+}
 
 function renderProducts(){
  const query=document.getElementById('search').value.toLowerCase();
@@ -375,7 +194,8 @@ function renderProducts(){
 
   return `<article class="product">
    <h3>${p.name}</h3>
-   <div class="price">${p.price} грн</div>
+   ${p.note?`<div class="meta-note">${p.note}</div>`:''}
+   <div class="price">${formatPrice(p.price)}</div>
    <div class="stock">● Є в наявності</div>
    ${options}
    <input id="qty-${index}" type="number" min="1" value="1" aria-label="Кількість">
@@ -410,8 +230,15 @@ function addToCart(index){
  renderCart();
 }
 
-function getCartTotal(){
- return cart.reduce((sum,item)=>sum+productsData[item.index].price*item.qty,0);
+function getKnownTotal(){
+ return cart.reduce((sum,item)=>{
+  const p=productsData[item.index];
+  return typeof p.price==='number'?sum+p.price*item.qty:sum;
+ },0);
+}
+
+function hasUnknownPrice(){
+ return cart.some(item=>typeof productsData[item.index].price!=='number');
 }
 
 function renderCart(){
@@ -424,15 +251,20 @@ function renderCart(){
 
  const itemsHtml=cart.map((item,i)=>{
   const p=productsData[item.index];
-  const itemSum=p.price*item.qty;
+  const linePrice=typeof p.price==='number'?` · <b>${p.price*item.qty} грн</b>`:' · <b>Ціну уточнюйте</b>';
 
   return `<div class="cart-item">
-   <div><b>${p.name}</b>${item.size?' · '+item.size:''}<br>Кількість: ${item.qty} · <b>${itemSum} грн</b></div>
+   <div><b>${p.name}</b>${item.size?' · '+item.size:''}<br>Кількість: ${item.qty}${linePrice}</div>
    <button class="remove" onclick="removeItem(${i})">Видалити</button>
   </div>`;
  }).join('');
 
- area.innerHTML=`${itemsHtml}<div class="cart-total">Разом: ${getCartTotal()} грн</div>`;
+ const knownTotal=getKnownTotal();
+ const totalText=hasUnknownPrice()
+  ?(knownTotal>0?`Відома сума: ${knownTotal} грн + позиції за запитом`:'Сума уточнюється в Instagram')
+  :`Разом: ${knownTotal} грн`;
+
+ area.innerHTML=`${itemsHtml}<div class="cart-total">${totalText}</div>`;
 }
 
 function removeItem(i){
@@ -474,16 +306,22 @@ function generateOrder(){
 
  const lines=cart.map((item,i)=>{
   const p=productsData[item.index];
-  return `${i+1}. ${p.name}${item.size?' (розмір '+item.size+')':''}\nКількість: ${item.qty} × ${p.price} грн = ${p.price*item.qty} грн`;
+  const pricePart=typeof p.price==='number'
+   ?` × ${p.price} грн = ${p.price*item.qty} грн`
+   :' (ціну уточнити)';
+  return `${i+1}. ${p.name}${item.size?' (розмір '+item.size+')':''}\nКількість: ${item.qty}${pricePart}`;
  }).join('\n\n');
 
- const total=getCartTotal();
+ const knownTotal=getKnownTotal();
+ const totalLine=hasUnknownPrice()
+  ?(knownTotal>0?`Відома сума: ${knownTotal} грн + уточнення ціни по позиціях`:'Сума: уточнюється')
+  :`Разом до сплати: ${knownTotal} грн`;
 
  latestOrder=`VIBE ONLINE — ЗАМОВЛЕННЯ ${orderId}
 Товари:
 ${lines}
 
-Разом до сплати: ${total} грн
+${totalLine}
 
 ДАНІ ДЛЯ ДОСТАВКИ:
 Ім’я та прізвище: ${first} ${last}
