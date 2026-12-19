@@ -27,13 +27,15 @@ body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fd
 .filters button.active{background:#9333ea;color:white}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product{background:white;border:1px solid #f0d9ff;border-radius:18px;padding:14px;box-shadow:0 5px 16px #7e22ce12;min-width:0}
-.product h3{font-size:15px;line-height:1.35;margin:0 0 8px}
-.stock{font-size:12px;color:#16a34a;margin:8px 0}
+.product h3{font-size:15px;line-height:1.35;margin:0 0 6px}
+.price{font-size:16px;font-weight:bold;color:#7e22ce;margin:4px 0}
+.stock{font-size:12px;color:#16a34a;margin:6px 0 8px}
 .product select,.product input{width:100%;padding:11px;border:1px solid #e9d5ff;border-radius:10px;margin-top:8px;background:white;color:var(--ink);font-size:14px}
 .add{width:100%;padding:12px;margin-top:10px;border:0;border-radius:12px;background:linear-gradient(120deg,#9333ea,#db2777);color:white;font-weight:bold;font-size:14px}
 .section-title{font-size:21px;margin:22px 0 12px}
 .cart{margin-top:22px;padding:17px;background:white;border-radius:18px}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1e4fa;font-size:13px}
+.cart-total{margin-top:12px;font-size:16px;font-weight:bold;color:var(--ink);text-align:right}
 .remove{border:0;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:7px 9px;white-space:nowrap}
 .checkout{width:100%;padding:15px;border:0;border-radius:13px;background:#24152f;color:white;font-size:16px;font-weight:bold;margin-top:12px}
 .overlay{display:none;position:fixed;inset:0;background:#160b20aa;z-index:10;overflow:auto;padding:18px}
@@ -70,11 +72,7 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
 
   <div class="filters">
     <button class="active" onclick="setCategory('Усі',this)">Усі</button>
-    <button onclick="setCategory('Взуття',this)">Взуття</button>
     <button onclick="setCategory('Одяг',this)">Одяг</button>
-    <button onclick="setCategory('Аксесуари',this)">Аксесуари</button>
-    <button onclick="setCategory('Парфуми',this)">Парфуми</button>
-    <button onclick="setCategory('Техніка',this)">Техніка</button>
   </div>
 
   <h2 class="section-title">Каталог товарів</h2>
@@ -122,7 +120,7 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
 /* Логотип VIBE ONLINE збирається зі світлових частинок і ліній */
 (()=>{
  const canvas=document.getElementById('sphereCanvas'),ctx=canvas.getContext('2d');
- let w=0,h=0,dpr=1,particles=[],stars=[],startTime=0,last=0;
+ let w=0,h=0,dpr=1,particles=[],stars=[],startTime=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
@@ -201,7 +199,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
   ctx.fillStyle=bg;
   ctx.fillRect(0,0,w,h);
 
-  // Тихе зоряне тло
   for(const s of stars){
    const tw=.55+.45*Math.sin(t*.001+s.phase);
    ctx.fillStyle=`rgba(235,220,255,${s.a*tw})`;
@@ -210,7 +207,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
    ctx.fill();
   }
 
-  // Частинки збираються в літери
   const pos=[];
   for(const p of particles){
    const local=ease((elapsed-p.delay-.1)/2.8);
@@ -220,7 +216,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
    pos.push({x,y,local,p});
   }
 
-  // Лінії з'єднують сусідні частинки
   ctx.lineWidth=.55;
   for(let i=0;i<pos.length;i++){
    const a=pos[i];
@@ -242,7 +237,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
    }
   }
 
-  // Яскраві вузли формують літери
   for(const a of pos){
    const fade=a.local;
    const pulse=.78+.22*Math.sin(t*.002+a.p.phase);
@@ -261,7 +255,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
    }
   }
 
-  // Світіння під логотипом
   const glowAlpha=.04+.13*progress;
   const halo=ctx.createRadialGradient(cx,h*.47,2,cx,h*.47,Math.min(w*.55,330));
   halo.addColorStop(0,`rgba(168,85,247,${glowAlpha})`);
@@ -276,7 +269,6 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
  resize();
  window.addEventListener('resize',resize,{passive:true});
 
- // Анімація логотипу зникає при прокручуванні вниз і повертається при прокручуванні вгору.
  const hero=document.querySelector('.hero');
  let scrollTick=false;
 
@@ -307,26 +299,41 @@ footer{text-align:center;padding:25px;color:#806b8e;font-size:12px}
 
 const INSTAGRAM_URL='https://ig.me/m/vibe_online1';
 
-const productsData=[
- {name:'AirPods Pro 3',price:1300,category:'Техніка'},
- {name:'Чохол чорний для iPhone',price:130,category:'Аксесуари',models:true},
- {name:'Чохол сірий для iPhone',price:130,category:'Аксесуари',models:true},
- {name:'Чохол TIME IS MONEY',price:200,category:'Аксесуари',models:true},
- {name:'Paco Rabanne 1 Million',price:900,category:'Парфуми'},
- {name:'Барсетка в клітинку',price:800,category:'Аксесуари'},
- {name:'Nike Air Max Plus SE',price:2600,category:'Взуття',sizes:['40','42']},
- {name:'Nike Shox TL Black',price:2800,category:'Взуття',sizes:['36','37','38','39','40','42']},
- {name:'Nike Shox TL Black / University Red / Metallic Silver',price:3200,category:'Взуття',sizes:['38','39','40','41','42']},
- {name:'Кофта Stone Island',price:1800,category:'Одяг',sizes:['XS','S','M','L','XL','XXL']},
- {name:'Чоловічі літні джинси прямого крою',price:800,category:'Одяг',sizes:['28','29','30','31','32','33','34','36','38']},
- {name:'Біла футболка Oversize Smiley',price:400,category:'Одяг',sizes:['XS','S','M','L','XL','XXL']},
- {name:'Men’s Sexy Man Parfum Paris',price:400,category:'Парфуми'},
- {name:'Louis Vuitton Trio Messenger',price:1900,category:'Аксесуари'},
- {name:'Stone Island Half-Zip Sweatshirt',price:2200,category:'Одяг',sizes:['XS','S','M','L','XL','XXL']},
- {name:'Тепла кофта FLOWN шоколадна',price:800,category:'Одяг',sizes:['XS','S','M','L','XL','XXL']}
-];
+const range29to38=Array.from({length:10},(_,i)=>String(29+i));
+const without=(arr,skip)=>arr.filter(x=>!skip.includes(x));
 
-const iphoneModels=['14','14 Pro','14 Pro Max','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17 Pro Max'];
+const productsData=[
+ {
+  name:'1 джинси — Варений чорний / графіт A|X',
+  price:1800,
+  category:'Одяг',
+  sizes:without(range29to38,['32'])
+ },
+ {
+  name:'2 джинси — Класичний темно-синій A|X',
+  price:1800,
+  category:'Одяг',
+  sizes:without(range29to38,['31','32'])
+ },
+ {
+  name:'3 джинси — Світло-сірий варений A|X',
+  price:1800,
+  category:'Одяг',
+  sizes:range29to38
+ },
+ {
+  name:'4 джинси — Глибокий чорний A|X',
+  price:1800,
+  category:'Одяг',
+  sizes:without(range29to38,['30'])
+ },
+ {
+  name:'5 джинси — Світло-блакитний денім A|X',
+  price:1800,
+  category:'Одяг',
+  sizes:range29to38
+ }
+];
 
 let cart=[],currentCategory='Усі',latestOrder='';
 
@@ -340,24 +347,16 @@ function renderProducts(){
 
  document.getElementById('products').innerHTML=filtered.map(p=>{
   const index=productsData.indexOf(p);
-  let options='';
-
-  if(p.sizes){
-   options=`<select id="size-${index}">
-    <option value="">Обрати розмір</option>
-    ${p.sizes.map(s=>`<option>${s}</option>`).join('')}
-   </select>`;
-  }
-
-  if(p.models){
-   options=`<select id="size-${index}">
-    <option value="">Обрати модель iPhone</option>
-    ${iphoneModels.map(s=>`<option>${s}</option>`).join('')}
-   </select>`;
-  }
+  const options=p.sizes
+   ?`<select id="size-${index}">
+      <option value="">Обрати розмір</option>
+      ${p.sizes.map(s=>`<option value="${s}">${s}</option>`).join('')}
+     </select>`
+   :'';
 
   return `<article class="product">
    <h3>${p.name}</h3>
+   <div class="price">${p.price} грн</div>
    <div class="stock">● Є в наявності</div>
    ${options}
    <input id="qty-${index}" type="number" min="1" value="1" aria-label="Кількість">
@@ -379,7 +378,7 @@ function addToCart(index){
  const size=sizeElement?sizeElement.value:'';
 
  if(sizeElement&&!size){
-  alert('Обери розмір або модель.');
+  alert('Обери розмір.');
   return;
  }
 
@@ -392,6 +391,10 @@ function addToCart(index){
  renderCart();
 }
 
+function getCartTotal(){
+ return cart.reduce((sum,item)=>sum+productsData[item.index].price*item.qty,0);
+}
+
 function renderCart(){
  const area=document.getElementById('cartItems');
 
@@ -400,14 +403,17 @@ function renderCart(){
   return;
  }
 
- area.innerHTML=cart.map((item,i)=>{
+ const itemsHtml=cart.map((item,i)=>{
   const p=productsData[item.index];
+  const itemSum=p.price*item.qty;
 
   return `<div class="cart-item">
-   <div><b>${p.name}</b>${item.size?' · '+item.size:''}<br>Кількість: ${item.qty}</div>
+   <div><b>${p.name}</b>${item.size?' · '+item.size:''}<br>Кількість: ${item.qty} · <b>${itemSum} грн</b></div>
    <button class="remove" onclick="removeItem(${i})">Видалити</button>
   </div>`;
  }).join('');
+
+ area.innerHTML=`${itemsHtml}<div class="cart-total">Разом: ${getCartTotal()} грн</div>`;
 }
 
 function removeItem(i){
@@ -449,12 +455,17 @@ function generateOrder(){
 
  const lines=cart.map((item,i)=>{
   const p=productsData[item.index];
-  return `${i+1}. ${p.name}${item.size?' ('+item.size+')':''}\nКількість: ${item.qty}`;
+  return `${i+1}. ${p.name}${item.size?' (розмір '+item.size+')':''}\nКількість: ${item.qty} × ${p.price} грн = ${p.price*item.qty} грн`;
  }).join('\n\n');
+
+ const total=getCartTotal();
 
  latestOrder=`VIBE ONLINE — ЗАМОВЛЕННЯ ${orderId}
 Товари:
 ${lines}
+
+Разом до сплати: ${total} грн
+
 ДАНІ ДЛЯ ДОСТАВКИ:
 Ім’я та прізвище: ${first} ${last}
 Телефон: ${phone}
